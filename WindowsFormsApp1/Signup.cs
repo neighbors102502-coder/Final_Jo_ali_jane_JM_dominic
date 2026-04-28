@@ -5,13 +5,21 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace WindowsFormsApp1
 {
+  
+   
+
     public partial class Signup : Form
     {
+        
+       
+
         public Signup()
         {
             InitializeComponent();
@@ -33,6 +41,18 @@ namespace WindowsFormsApp1
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
+            string email = textBox1.Text.Trim();
+
+            //i use chatgpt to validate only the email address using regex pattern for @gmail.com domain (hindi ko mememorize yan)
+            if (Regex.IsMatch(email, @"^[^@\s]+@gmail\.com$"))
+            {
+            }
+            else
+            {
+                MessageBox.Show("Please enter a valid @gmail.com address.");
+                return;
+            }
+
             string username = textBox1.Text.Trim();
             string password = textBox2.Text.Trim();
             string cpass = textBox3.Text.Trim();
@@ -52,20 +72,23 @@ namespace WindowsFormsApp1
             try
             {
                 db.Open();
-                string query = "INSERT INTO clients (user_name, password) VALUES (@user_name, @password)";
-                MySql.Data.MySqlClient.MySqlCommand cmd =
-                new MySql.Data.MySqlClient.MySqlCommand(query,
-                db.Connection);
-                cmd.Parameters.AddWithValue("@user_name", username);
+                string query = "INSERT INTO clients (username, password) VALUES (@username, @password)";
+                MySqlCommand cmd = new MySqlCommand(query, db.Connection);
+                cmd.Parameters.AddWithValue("@username", username);
                 cmd.Parameters.AddWithValue("@password", password);
 
                 cmd.ExecuteNonQuery();
 
-                MessageBox.Show("Registered successfully!");
+                // CRITICAL FIX: Grab the new ID from the DB and save it to the global session
+                long newlyCreatedId = cmd.LastInsertedId;
+                UserSession.ClientID = Convert.ToInt32(newlyCreatedId);
 
-                textBox1.Clear();
-                textBox2.Clear();
+                MessageBox.Show("Registered! Your ID is: " + UserSession.ClientID);
 
+                // Open the fill-up/profile form AFTER saving the ID
+                TemporaryProfile profileForm = new TemporaryProfile();
+                profileForm.Show();
+                this.Hide();
             }
             catch (Exception ex)
             {
@@ -104,5 +127,9 @@ namespace WindowsFormsApp1
             pictureBox4.Visible = false;
             textBox2.UseSystemPasswordChar = false;
         }
+    }
+    public static class UserSession
+    {
+        public static int ClientID { get; set; }
     }
 }

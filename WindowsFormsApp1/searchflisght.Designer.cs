@@ -32,25 +32,27 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.piclagout = new System.Windows.Forms.PictureBox();
             this.picprofile = new System.Windows.Forms.PictureBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.picticket = new System.Windows.Forms.PictureBox();
             this.picbook = new System.Windows.Forms.PictureBox();
             this.picsearch = new System.Windows.Forms.PictureBox();
             this.picdash = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.dashleft = new System.Windows.Forms.PictureBox();
+            this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.piclagout)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picprofile)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picticket)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picbook)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picsearch)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picdash)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dashleft)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -58,15 +60,14 @@
             this.panel1.BackColor = System.Drawing.Color.Transparent;
             this.panel1.Controls.Add(this.piclagout);
             this.panel1.Controls.Add(this.picprofile);
-            this.panel1.Controls.Add(this.pictureBox2);
             this.panel1.Controls.Add(this.picticket);
             this.panel1.Controls.Add(this.picbook);
             this.panel1.Controls.Add(this.picsearch);
             this.panel1.Controls.Add(this.picdash);
             this.panel1.Controls.Add(this.pictureBox1);
-            this.panel1.Location = new System.Drawing.Point(-10, -8);
+            this.panel1.Location = new System.Drawing.Point(893, 476);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(279, 582);
+            this.panel1.Size = new System.Drawing.Size(217, 582);
             this.panel1.TabIndex = 11;
             this.panel1.Visible = false;
             // 
@@ -91,19 +92,6 @@
             this.picprofile.TabIndex = 7;
             this.picprofile.TabStop = false;
             this.picprofile.Click += new System.EventHandler(this.picprofile_Click);
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox2.BackgroundImage = global::WindowsFormsApp1.Properties.Resources.image_removebg_preview__8_;
-            this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.pictureBox2.Location = new System.Drawing.Point(211, 17);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(54, 46);
-            this.pictureBox2.TabIndex = 12;
-            this.pictureBox2.TabStop = false;
-            this.pictureBox2.Visible = false;
-            this.pictureBox2.Click += new System.EventHandler(this.pictureBox2_Click);
             // 
             // picticket
             // 
@@ -156,9 +144,22 @@
             this.pictureBox1.Enabled = false;
             this.pictureBox1.Location = new System.Drawing.Point(2, 0);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(212, 567);
+            this.pictureBox1.Size = new System.Drawing.Size(215, 567);
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox2.BackgroundImage = global::WindowsFormsApp1.Properties.Resources.image_removebg_preview__8_;
+            this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.pictureBox2.Location = new System.Drawing.Point(201, 6);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(54, 46);
+            this.pictureBox2.TabIndex = 12;
+            this.pictureBox2.TabStop = false;
+            this.pictureBox2.Visible = false;
+            this.pictureBox2.Click += new System.EventHandler(this.pictureBox2_Click);
             // 
             // pictureBox3
             // 
@@ -182,6 +183,17 @@
             this.dashleft.TabIndex = 14;
             this.dashleft.TabStop = false;
             // 
+            // pictureBox4
+            // 
+            this.pictureBox4.BackgroundImage = global::WindowsFormsApp1.Properties.Resources.Screenshot_2026_04_29_012931;
+            this.pictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.pictureBox4.Location = new System.Drawing.Point(801, 7);
+            this.pictureBox4.Name = "pictureBox4";
+            this.pictureBox4.Size = new System.Drawing.Size(52, 47);
+            this.pictureBox4.TabIndex = 15;
+            this.pictureBox4.TabStop = false;
+            this.pictureBox4.Click += new System.EventHandler(this.pictureBox4_Click);
+            // 
             // searchflight
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -189,8 +201,10 @@
             this.BackgroundImage = global::WindowsFormsApp1.Properties.Resources.Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.ClientSize = new System.Drawing.Size(993, 559);
+            this.Controls.Add(this.pictureBox4);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.pictureBox3);
+            this.Controls.Add(this.pictureBox2);
             this.Controls.Add(this.dashleft);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "searchflight";
@@ -199,14 +213,15 @@
             this.panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.piclagout)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picprofile)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picticket)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picbook)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picsearch)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picdash)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dashleft)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -224,5 +239,6 @@
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.PictureBox dashleft;
+        private System.Windows.Forms.PictureBox pictureBox4;
     }
 }

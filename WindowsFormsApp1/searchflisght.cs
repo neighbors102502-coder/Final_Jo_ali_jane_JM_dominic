@@ -15,6 +15,15 @@ namespace WindowsFormsApp1
         public searchflight()
         {
             InitializeComponent();
+            pictureBox1.Cursor = Cursors.Hand;
+            pictureBox2.Cursor = Cursors.Hand;
+            pictureBox3.Cursor = Cursors.Hand;
+            pictureBox4.Cursor = Cursors.Hand;
+            picbook.Cursor = Cursors.Hand;
+            picdash.Cursor = Cursors.Hand;
+            piclagout.Cursor = Cursors.Hand;
+            picprofile.Cursor = Cursors.Hand;
+            picsearch.Cursor = Cursors.Hand;
         }
 
         private void pictureBox2_Click(object sender, EventArgs e)
@@ -65,6 +74,12 @@ namespace WindowsFormsApp1
             Form1 dashboard = new Form1();
             dashboard.Show();
             this.Hide();
+        }
+
+        private void pictureBox4_Click(object sender, EventArgs e)
+        {
+            Profile dashboard = new Profile();
+            dashboard.Show();
         }
     }
 }

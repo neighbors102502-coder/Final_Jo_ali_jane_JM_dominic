@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
@@ -15,6 +16,11 @@ namespace WindowsFormsApp1
 {
     public partial class Form1 : Form
     {
+        public static class UserSession
+        {
+            // This stores the 'id' from your database globally
+            public static int ClientID { get; set; }
+        }
         public Form1()
         {
             InitializeComponent();
@@ -37,7 +43,16 @@ namespace WindowsFormsApp1
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-           
+            string email = textBox1.Text.Trim();
+
+            if (Regex.IsMatch(email, @"^[^@\s]+@gmail\.com$"))
+            {
+            }
+            else
+            {
+                MessageBox.Show("Please enter a valid @gmail.com address.");
+                return;
+            }
 
             string username = textBox1.Text.Trim();
             string password = textBox3.Text.Trim();
@@ -52,17 +67,21 @@ namespace WindowsFormsApp1
             try
             {
                 db.Open();
-                string query = "SELECT role FROM clients WHERE user_name=@user_name AND password=@password";
+                // Use COUNT(*) to simply check if a matching record exists
+                string query = "SELECT id FROM clients WHERE username=@username AND password=@password";
 
                 MySqlCommand cmd = new MySqlCommand(query, db.Connection);
-                cmd.Parameters.AddWithValue("@user_name", username);
+                cmd.Parameters.AddWithValue("@username", username);
                 cmd.Parameters.AddWithValue("@password", password);
 
+                // ExecuteScalar returns the first column of the first row (the count)
                 object result = cmd.ExecuteScalar();
 
                 if (result != null)
                 {
-                    MessageBox.Show("Welcome to you, Enjoy your flights!");
+                    UserSession.ClientID = Convert.ToInt32(result);
+                    MessageBox.Show("Login Successful! Welcome");
+
                     home dashboard = new home();
                     dashboard.Show();
                     this.Hide();
@@ -79,9 +98,12 @@ namespace WindowsFormsApp1
             finally
             {
                 db.Close();
-            
+            }
+
+
+
         }
-    }
+
 
         private void Form1_Load(object sender, EventArgs e)
         {
@@ -93,6 +115,11 @@ namespace WindowsFormsApp1
             Signup dashboard = new Signup();
             dashboard.Show();
             this.Hide();
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+            
         }
     }
 }
