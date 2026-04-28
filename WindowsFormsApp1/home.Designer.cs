@@ -31,8 +31,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(home));
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.piclagout = new System.Windows.Forms.PictureBox();
             this.picprofile = new System.Windows.Forms.PictureBox();
+            this.piclagout = new System.Windows.Forms.PictureBox();
             this.picticket = new System.Windows.Forms.PictureBox();
             this.picbook = new System.Windows.Forms.PictureBox();
             this.picsearch = new System.Windows.Forms.PictureBox();
@@ -42,8 +42,8 @@
             this.dashleft = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.piclagout)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picprofile)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.piclagout)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picticket)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picbook)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picsearch)).BeginInit();
@@ -68,8 +68,8 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.Transparent;
-            this.panel1.Controls.Add(this.piclagout);
             this.panel1.Controls.Add(this.picprofile);
+            this.panel1.Controls.Add(this.piclagout);
             this.panel1.Controls.Add(this.picticket);
             this.panel1.Controls.Add(this.picbook);
             this.panel1.Controls.Add(this.picsearch);
@@ -81,27 +81,27 @@
             this.panel1.TabIndex = 1;
             this.panel1.Visible = false;
             // 
+            // picprofile
+            // 
+            this.picprofile.BackgroundImage = global::WindowsFormsApp1.Properties.Resources.Screenshot_2026_04_28_132222;
+            this.picprofile.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.picprofile.Location = new System.Drawing.Point(69, 323);
+            this.picprofile.Name = "picprofile";
+            this.picprofile.Size = new System.Drawing.Size(86, 36);
+            this.picprofile.TabIndex = 9;
+            this.picprofile.TabStop = false;
+            this.picprofile.Click += new System.EventHandler(this.picprofile_Click);
+            // 
             // piclagout
             // 
             this.piclagout.BackgroundImage = global::WindowsFormsApp1.Properties.Resources.Screenshot_2026_04_28_114546;
             this.piclagout.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.piclagout.Location = new System.Drawing.Point(72, 376);
+            this.piclagout.Location = new System.Drawing.Point(69, 375);
             this.piclagout.Name = "piclagout";
-            this.piclagout.Size = new System.Drawing.Size(74, 41);
+            this.piclagout.Size = new System.Drawing.Size(79, 41);
             this.piclagout.TabIndex = 8;
             this.piclagout.TabStop = false;
-            this.piclagout.Visible = false;
-            // 
-            // picprofile
-            // 
-            this.picprofile.BackgroundImage = global::WindowsFormsApp1.Properties.Resources.Screenshot_2026_04_28_114542;
-            this.picprofile.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.picprofile.Location = new System.Drawing.Point(70, 322);
-            this.picprofile.Name = "picprofile";
-            this.picprofile.Size = new System.Drawing.Size(91, 40);
-            this.picprofile.TabIndex = 7;
-            this.picprofile.TabStop = false;
-            this.picprofile.Visible = false;
+            this.piclagout.Click += new System.EventHandler(this.piclagout_Click);
             // 
             // picticket
             // 
@@ -112,7 +112,7 @@
             this.picticket.Size = new System.Drawing.Size(109, 40);
             this.picticket.TabIndex = 6;
             this.picticket.TabStop = false;
-            this.picticket.Visible = false;
+            this.picticket.Click += new System.EventHandler(this.picticket_Click);
             // 
             // picbook
             // 
@@ -123,7 +123,7 @@
             this.picbook.Size = new System.Drawing.Size(131, 41);
             this.picbook.TabIndex = 5;
             this.picbook.TabStop = false;
-            this.picbook.Visible = false;
+            this.picbook.Click += new System.EventHandler(this.picbook_Click);
             // 
             // picsearch
             // 
@@ -131,10 +131,10 @@
             this.picsearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.picsearch.Location = new System.Drawing.Point(67, 157);
             this.picsearch.Name = "picsearch";
-            this.picsearch.Size = new System.Drawing.Size(136, 31);
+            this.picsearch.Size = new System.Drawing.Size(139, 31);
             this.picsearch.TabIndex = 4;
             this.picsearch.TabStop = false;
-            this.picsearch.Visible = false;
+            this.picsearch.Click += new System.EventHandler(this.picsearch_Click);
             // 
             // picdash
             // 
@@ -142,9 +142,10 @@
             this.picdash.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.picdash.Location = new System.Drawing.Point(65, 97);
             this.picdash.Name = "picdash";
-            this.picdash.Size = new System.Drawing.Size(124, 39);
+            this.picdash.Size = new System.Drawing.Size(132, 39);
             this.picdash.TabIndex = 3;
             this.picdash.TabStop = false;
+            this.picdash.Click += new System.EventHandler(this.picdash_Click);
             // 
             // pictureBox2
             // 
@@ -194,12 +195,13 @@
             this.Controls.Add(this.dashleft);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "home";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Dashboard";
             this.Load += new System.EventHandler(this.home_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.piclagout)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picprofile)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.piclagout)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picticket)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picbook)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picsearch)).EndInit();
@@ -221,8 +223,8 @@
         private System.Windows.Forms.PictureBox picbook;
         private System.Windows.Forms.PictureBox picsearch;
         private System.Windows.Forms.PictureBox picticket;
-        private System.Windows.Forms.PictureBox picprofile;
         private System.Windows.Forms.PictureBox piclagout;
         private System.Windows.Forms.PictureBox dashleft;
+        private System.Windows.Forms.PictureBox picprofile;
     }
 }

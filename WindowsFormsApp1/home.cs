@@ -46,5 +46,45 @@ namespace WindowsFormsApp1
         {
 
         }
+
+        private void picsearch_Click(object sender, EventArgs e)
+        {
+            searchflight dashboard = new searchflight();
+            dashboard.Show();
+            this.Hide();
+        }
+
+        private void picdash_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void picbook_Click(object sender, EventArgs e)
+        {
+            booking dashboard = new booking();
+            dashboard.Show();
+            this.Hide();
+        }
+
+        private void picticket_Click(object sender, EventArgs e)
+        {
+            tickets dashboard = new tickets();
+            dashboard.Show();
+            this.Hide();
+        }
+
+        private void picprofile_Click(object sender, EventArgs e)
+        {
+            Payment dashboard = new Payment();
+            dashboard.Show();
+            this.Hide();
+        }
+
+        private void piclagout_Click(object sender, EventArgs e)
+        {
+            Form1 dashboard = new Form1();
+            dashboard.Show();
+            this.Hide();
+        }
     }
 }

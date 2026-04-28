@@ -63,6 +63,28 @@ namespace WindowsFormsApp1.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation {
+            get {
+                object obj = ResourceManager.GetObject("Blue and White Gradient Playful Modern Sky Doodle Illustrative Exploring The Worl" +
+                        "d Travel Agency Presentation", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation__2_ {
+            get {
+                object obj = ResourceManager.GetObject("Blue and White Gradient Playful Modern Sky Doodle Illustrative Exploring The Worl" +
+                        "d Travel Agency Presentation (2)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation__3_ {
             get {
                 object obj = ResourceManager.GetObject("Blue and White Gradient Playful Modern Sky Doodle Illustrative Exploring The Worl" +
@@ -85,6 +107,17 @@ namespace WindowsFormsApp1.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation__4_1 {
+            get {
+                object obj = ResourceManager.GetObject("Blue and White Gradient Playful Modern Sky Doodle Illustrative Exploring The Worl" +
+                        "d Travel Agency Presentation (4)1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation__5_ {
             get {
                 object obj = ResourceManager.GetObject("Blue and White Gradient Playful Modern Sky Doodle Illustrative Exploring The Worl" +
@@ -96,10 +129,43 @@ namespace WindowsFormsApp1.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation__5_1 {
+            get {
+                object obj = ResourceManager.GetObject("Blue and White Gradient Playful Modern Sky Doodle Illustrative Exploring The Worl" +
+                        "d Travel Agency Presentation (5)1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation__7_ {
             get {
                 object obj = ResourceManager.GetObject("Blue and White Gradient Playful Modern Sky Doodle Illustrative Exploring The Worl" +
                         "d Travel Agency Presentation (7)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation__8_ {
+            get {
+                object obj = ResourceManager.GetObject("Blue and White Gradient Playful Modern Sky Doodle Illustrative Exploring The Worl" +
+                        "d Travel Agency Presentation (8)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation__8_1 {
+            get {
+                object obj = ResourceManager.GetObject("Blue and White Gradient Playful Modern Sky Doodle Illustrative Exploring The Worl" +
+                        "d Travel Agency Presentation (8)1", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -270,6 +336,16 @@ namespace WindowsFormsApp1.Properties {
         internal static System.Drawing.Bitmap Screenshot_2026_04_28_114546 {
             get {
                 object obj = ResourceManager.GetObject("Screenshot 2026-04-28 114546", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_04_28_132222 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot 2026-04-28 132222", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
