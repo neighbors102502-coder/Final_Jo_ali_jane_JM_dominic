@@ -63,7 +63,7 @@
             this.panel1.Controls.Add(this.picsearch);
             this.panel1.Controls.Add(this.picdash);
             this.panel1.Controls.Add(this.pictureBox1);
-            this.panel1.Location = new System.Drawing.Point(-6, -17);
+            this.panel1.Location = new System.Drawing.Point(-5, -17);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(206, 582);
             this.panel1.TabIndex = 19;
@@ -156,6 +156,7 @@
             this.pictureBox3.Size = new System.Drawing.Size(54, 46);
             this.pictureBox3.TabIndex = 21;
             this.pictureBox3.TabStop = false;
+            this.pictureBox3.Click += new System.EventHandler(this.pictureBox3_Click);
             // 
             // pictureBox2
             // 
@@ -168,14 +169,15 @@
             this.pictureBox2.TabIndex = 20;
             this.pictureBox2.TabStop = false;
             this.pictureBox2.Visible = false;
+            this.pictureBox2.Click += new System.EventHandler(this.pictureBox2_Click);
             // 
             // dashleft
             // 
-            this.dashleft.BackgroundImage = global::WindowsFormsApp1.Properties.Resources.Screenshot_2026_04_28_114454;
+            this.dashleft.BackgroundImage = global::WindowsFormsApp1.Properties.Resources.Screenshot_2026_04_28_132222;
             this.dashleft.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.dashleft.Location = new System.Drawing.Point(67, 11);
+            this.dashleft.Location = new System.Drawing.Point(67, 12);
             this.dashleft.Name = "dashleft";
-            this.dashleft.Size = new System.Drawing.Size(124, 41);
+            this.dashleft.Size = new System.Drawing.Size(108, 40);
             this.dashleft.TabIndex = 22;
             this.dashleft.TabStop = false;
             // 

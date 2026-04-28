@@ -51,5 +51,20 @@ namespace WindowsFormsApp1
             dashboard.Show();
             this.Hide();
         }
+
+        private void pictureBox3_Click(object sender, EventArgs e)
+        {
+            dashleft.Visible = false;
+            panel1.Visible = true;
+            pictureBox2.Visible = true;
+        }
+
+        private void pictureBox2_Click(object sender, EventArgs e)
+        {
+            dashleft.Visible = true;
+            panel1.Visible = false;
+            pictureBox3.Visible = true;
+            pictureBox2.Visible = false;
+        }
     }
 }
