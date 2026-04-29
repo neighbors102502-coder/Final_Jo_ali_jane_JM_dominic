@@ -104,8 +104,9 @@ namespace WindowsFormsApp1
                 if (rowsAffected > 0)
                 {
                     MessageBox.Show("Account details updated successfully for Client ID: " + loggedInId);
-
-                    
+                    home profileForm = new home();
+                    profileForm.Show();
+                    this.Hide();
                 }
                 else
                 {
@@ -159,6 +160,11 @@ namespace WindowsFormsApp1
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void listBox1_SelectedIndexChanged_1(object sender, EventArgs e)
         {
 
         }

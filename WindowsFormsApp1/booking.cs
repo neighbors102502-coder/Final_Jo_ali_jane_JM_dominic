@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace WindowsFormsApp1
 {
@@ -26,9 +27,99 @@ namespace WindowsFormsApp1
             picsearch.Cursor = Cursors.Hand;
         }
 
+
         private void booking_Load(object sender, EventArgs e)
         {
+            GetPassengerAddress();
+            
+        }
 
+        private void GetPassengerAddress()
+        {
+
+            int currentId = WindowsFormsApp1.Form1.UserSession.ClientID;
+            DBConnect db = new DBConnect();
+
+            try
+            {
+                db.Open();
+
+                string query = "SELECT `current_flight` FROM `clients` WHERE `id` = @id";
+                string query1 = "SELECT `date_of_flight` FROM `clients` WHERE `id` = @id";
+                string query2 = "SELECT `cost_of_flight` FROM `clients` WHERE `id` = @id";
+
+                string query3 = "SELECT `fullname` FROM `clients` WHERE `id` = @id";
+                string query4 = "SELECT `email` FROM `clients` WHERE `id` = @id";
+                string query5 = "SELECT `phonenumber` FROM `clients` WHERE `id` = @id";
+                string query6 = "SELECT `money` FROM `clients` WHERE `id` = @id";
+
+
+                MySqlCommand cmd = new MySqlCommand(query, db.Connection);
+                MySqlCommand cmd1 = new MySqlCommand(query1, db.Connection);
+                MySqlCommand cmd2 = new MySqlCommand(query2, db.Connection);
+
+                MySqlCommand cmd3 = new MySqlCommand(query3, db.Connection);
+                MySqlCommand cmd4 = new MySqlCommand(query4, db.Connection);
+                MySqlCommand cmd5 = new MySqlCommand(query5, db.Connection);
+                MySqlCommand cmd6 = new MySqlCommand(query6, db.Connection);
+
+                cmd.Parameters.AddWithValue("@id", currentId);
+                cmd1.Parameters.AddWithValue("@id", currentId);
+                cmd2.Parameters.AddWithValue("@id", currentId);
+
+                cmd3.Parameters.AddWithValue("@id", currentId);
+                cmd4.Parameters.AddWithValue("@id", currentId);
+                cmd5.Parameters.AddWithValue("@id", currentId);
+                cmd6.Parameters.AddWithValue("@id", currentId);
+
+                object result = cmd.ExecuteScalar();   
+                object result1 = cmd1.ExecuteScalar(); 
+                object result2 = cmd2.ExecuteScalar(); 
+                object result3 = cmd3.ExecuteScalar();
+                object result4 = cmd4.ExecuteScalar();
+                object result5 = cmd5.ExecuteScalar();
+                object result6 = cmd6.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value && result1 != null && result1 != DBNull.Value && result2 != null && result2 != DBNull.Value)
+                {
+                    pangalan = result3.ToString();
+                    email = result4.ToString();
+                    phonenumber = result5.ToString();
+                    money = result6.boolea();
+
+                    curentflightlabel.Text = result.ToString();
+                    dateoraraw.Text = result1.ToString();
+                    money.Text = result2.ToString();
+
+                    
+
+                    lugar = curentflightlabel.Text;
+                    araw = dateoraraw.Text;
+                    presyo = money.Text;
+
+                    a=pangalan.Text;
+                    b=email.Text;
+                    c=phonenumber.Text;
+                    d=money.Text;
+
+                }
+                else
+                {
+                    curentflightlabel.Text = "No current flight found";
+                    dateoraraw.Text = "No date found";
+                    money.Text = "No cost found";
+
+
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error fetching address: " + ex.Message);
+            }
+            finally
+            {
+                db.Close();
+            }
         }
 
         private void picdash_Click(object sender, EventArgs e)

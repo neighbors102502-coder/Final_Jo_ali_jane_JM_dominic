@@ -7,14 +7,21 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace WindowsFormsApp1
 {
+
     public partial class searchflight : Form
     {
         public searchflight()
         {
             InitializeComponent();
+            label10.Cursor = Cursors.Hand;
+            label7.Cursor = Cursors.Hand;
+            label8.Cursor = Cursors.Hand;
+            label9.Cursor = Cursors.Hand;
             pictureBox1.Cursor = Cursors.Hand;
             pictureBox2.Cursor = Cursors.Hand;
             pictureBox3.Cursor = Cursors.Hand;
@@ -80,6 +87,128 @@ namespace WindowsFormsApp1
         {
             Profile dashboard = new Profile();
             dashboard.Show();
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        
+
+        private void label10_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        string lugar = "";
+        string araw = "";
+        string presyo = "";
+
+        private void label8_Click(object sender, EventArgs e)
+        {
+            lugar="Western Visayas";
+            araw="May - 08 - 2026 (10am)";
+            presyo = "2800";
+            UpdatePreviewLabels();
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+            lugar = "Metro Manila";
+            araw = "April - 30 - 2026 (7am)";
+            presyo = "2000";
+            UpdatePreviewLabels();
+
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+            lugar = "Davao Occidental";
+            araw = "June - 21 - 2026 (5am)";
+            presyo = "3500";
+            UpdatePreviewLabels();
+
+        }
+        
+
+        private void date_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void UpdatePreviewLabels()
+        {
+        
+            date.Text = araw;
+            currentflight.Text = lugar;
+
+            from_address.Visible = true;
+            date.Visible = true;
+            currentflight.Visible = true;
+            
+        }
+
+        private void searchflight_Load(object sender, EventArgs e)
+        {
+
+            GetPassengerAddress();
+            date.Text = araw;
+            currentflight.Text = lugar;
+            
+
+        }
+
+        private void GetPassengerAddress()
+        {
+
+            int currentId = WindowsFormsApp1.Form1.UserSession.ClientID;
+            DBConnect db = new DBConnect();
+
+            try
+            {
+                db.Open();
+
+                string query = "SELECT `postalcode` FROM `clients` WHERE `id` = @id";
+                string query1 = "SELECT `fullname` FROM `clients` WHERE `id` = @id";
+
+                MySqlCommand cmd = new MySqlCommand(query, db.Connection);
+                MySqlCommand cmd1 = new MySqlCommand(query1, db.Connection);
+
+                cmd.Parameters.AddWithValue("@id", currentId);
+                cmd1.Parameters.AddWithValue("@id", currentId);
+
+                object result = cmd.ExecuteScalar();   // Fetches address
+                object result1 = cmd1.ExecuteScalar(); // Fetches fullname (Corrected from 'cmd' to 'cmd1')
+
+                if (result != null && result != DBNull.Value && result1 != null && result1 != DBNull.Value)
+                {
+                    from_address.Text = result.ToString();
+                    passanger.Text = result1.ToString();
+
+                    // Ensure they are visible when loaded
+                    from_address.Visible = true;
+                    passanger.Visible = true;
+                }
+                else
+                {
+                    from_address.Text = "No address found";
+                    passanger.Text = "No fullname found";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error fetching address: " + ex.Message);
+            }
+            finally
+            {
+                db.Close();
+            }
+        }
+
+        private void from_address_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

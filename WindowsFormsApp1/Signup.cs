@@ -12,8 +12,9 @@ using MySql.Data.MySqlClient;
 
 namespace WindowsFormsApp1
 {
-  
-   
+    
+
+
 
     public partial class Signup : Form
     {
@@ -85,6 +86,7 @@ namespace WindowsFormsApp1
 
                 MessageBox.Show("Registered! Your ID is: " + UserSession.ClientID);
 
+
                 // Open the fill-up/profile form AFTER saving the ID
                 TemporaryProfile profileForm = new TemporaryProfile();
                 profileForm.Show();
@@ -127,9 +129,15 @@ namespace WindowsFormsApp1
             pictureBox4.Visible = false;
             textBox2.UseSystemPasswordChar = false;
         }
+
+        private void Signup_Load(object sender, EventArgs e)
+        {
+
+        }
     }
     public static class UserSession
     {
         public static int ClientID { get; set; }
     }
+
 }
