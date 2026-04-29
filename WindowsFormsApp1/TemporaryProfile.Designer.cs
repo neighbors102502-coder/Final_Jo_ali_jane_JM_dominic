@@ -135,6 +135,7 @@
             this.Name = "TemporaryProfile";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = " Registration Form";
+            this.Load += new System.EventHandler(this.TemporaryProfile_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

@@ -168,5 +168,10 @@ namespace WindowsFormsApp1
         {
 
         }
+
+        private void TemporaryProfile_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -51,13 +51,15 @@
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.from_address = new System.Windows.Forms.Label();
-            this.currentflight = new System.Windows.Forms.Label();
-            this.date = new System.Windows.Forms.Label();
+            this.saanpapunta = new System.Windows.Forms.Label();
+            this.kailanpupunta = new System.Windows.Forms.Label();
             this.passanger = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
+            this.magkanobayad = new System.Windows.Forms.Label();
+            this.etobayad = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.piclagout)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picprofile)).BeginInit();
@@ -82,7 +84,7 @@
             this.panel1.Controls.Add(this.picsearch);
             this.panel1.Controls.Add(this.picdash);
             this.panel1.Controls.Add(this.pictureBox1);
-            this.panel1.Location = new System.Drawing.Point(-14, -8);
+            this.panel1.Location = new System.Drawing.Point(599, 482);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(217, 582);
             this.panel1.TabIndex = 11;
@@ -328,26 +330,26 @@
             this.from_address.Text = "       ";
             this.from_address.Click += new System.EventHandler(this.from_address_Click);
             // 
-            // currentflight
+            // saanpapunta
             // 
-            this.currentflight.AutoSize = true;
-            this.currentflight.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.currentflight.Location = new System.Drawing.Point(307, 229);
-            this.currentflight.Name = "currentflight";
-            this.currentflight.Size = new System.Drawing.Size(28, 15);
-            this.currentflight.TabIndex = 26;
-            this.currentflight.Text = "       ";
+            this.saanpapunta.AutoSize = true;
+            this.saanpapunta.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.saanpapunta.Location = new System.Drawing.Point(307, 229);
+            this.saanpapunta.Name = "saanpapunta";
+            this.saanpapunta.Size = new System.Drawing.Size(28, 15);
+            this.saanpapunta.TabIndex = 26;
+            this.saanpapunta.Text = "       ";
             // 
-            // date
+            // kailanpupunta
             // 
-            this.date.AutoSize = true;
-            this.date.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.date.Location = new System.Drawing.Point(121, 336);
-            this.date.Name = "date";
-            this.date.Size = new System.Drawing.Size(28, 15);
-            this.date.TabIndex = 27;
-            this.date.Text = "       ";
-            this.date.Click += new System.EventHandler(this.date_Click);
+            this.kailanpupunta.AutoSize = true;
+            this.kailanpupunta.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kailanpupunta.Location = new System.Drawing.Point(121, 336);
+            this.kailanpupunta.Name = "kailanpupunta";
+            this.kailanpupunta.Size = new System.Drawing.Size(28, 15);
+            this.kailanpupunta.TabIndex = 27;
+            this.kailanpupunta.Text = "       ";
+            this.kailanpupunta.Click += new System.EventHandler(this.date_Click);
             // 
             // passanger
             // 
@@ -411,6 +413,32 @@
             this.label10.Text = "Proceed to Booking";
             this.label10.Click += new System.EventHandler(this.label10_Click);
             // 
+            // magkanobayad
+            // 
+            this.magkanobayad.AutoSize = true;
+            this.magkanobayad.BackColor = System.Drawing.Color.Transparent;
+            this.magkanobayad.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.magkanobayad.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.magkanobayad.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.magkanobayad.Location = new System.Drawing.Point(212, 270);
+            this.magkanobayad.Name = "magkanobayad";
+            this.magkanobayad.Size = new System.Drawing.Size(92, 18);
+            this.magkanobayad.TabIndex = 33;
+            this.magkanobayad.Text = "Total of Peso:";
+            // 
+            // etobayad
+            // 
+            this.etobayad.AutoSize = true;
+            this.etobayad.BackColor = System.Drawing.Color.Transparent;
+            this.etobayad.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.etobayad.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.etobayad.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.etobayad.Location = new System.Drawing.Point(298, 270);
+            this.etobayad.Name = "etobayad";
+            this.etobayad.Size = new System.Drawing.Size(16, 18);
+            this.etobayad.TabIndex = 34;
+            this.etobayad.Text = "0";
+            // 
             // searchflight
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -418,6 +446,8 @@
             this.BackgroundImage = global::WindowsFormsApp1.Properties.Resources.Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.ClientSize = new System.Drawing.Size(993, 559);
+            this.Controls.Add(this.etobayad);
+            this.Controls.Add(this.magkanobayad);
             this.Controls.Add(this.label16);
             this.Controls.Add(this.label15);
             this.Controls.Add(this.label14);
@@ -436,9 +466,9 @@
             this.Controls.Add(this.pictureBox2);
             this.Controls.Add(this.dashleft);
             this.Controls.Add(this.from_address);
-            this.Controls.Add(this.date);
+            this.Controls.Add(this.kailanpupunta);
             this.Controls.Add(this.passanger);
-            this.Controls.Add(this.currentflight);
+            this.Controls.Add(this.saanpapunta);
             this.Controls.Add(this.label10);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "searchflight";
@@ -486,12 +516,14 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label from_address;
-        private System.Windows.Forms.Label currentflight;
-        private System.Windows.Forms.Label date;
+        private System.Windows.Forms.Label saanpapunta;
+        private System.Windows.Forms.Label kailanpupunta;
         private System.Windows.Forms.Label passanger;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Label magkanobayad;
+        private System.Windows.Forms.Label etobayad;
     }
 }
