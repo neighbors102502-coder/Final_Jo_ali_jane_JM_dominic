@@ -18,7 +18,6 @@ namespace WindowsFormsApp1
     {
         public static class UserSession
         {
-            // This stores the 'id' from your database globally
             public static int ClientID { get; set; }
         }
         public Form1()
@@ -121,5 +120,6 @@ namespace WindowsFormsApp1
         {
             
         }
+
     }
 }

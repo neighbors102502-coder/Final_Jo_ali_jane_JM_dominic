@@ -199,5 +199,10 @@ namespace WindowsFormsApp1
             pictureBox5.Enabled = false;
             pictureBox5.Visible = false;
         }
+
+        private void labelpass_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

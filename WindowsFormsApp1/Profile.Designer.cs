@@ -148,11 +148,12 @@
             this.labelpass.BackColor = System.Drawing.Color.Transparent;
             this.labelpass.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelpass.ForeColor = System.Drawing.SystemColors.ActiveCaption;
-            this.labelpass.Location = new System.Drawing.Point(301, 29);
+            this.labelpass.Location = new System.Drawing.Point(325, 29);
             this.labelpass.Name = "labelpass";
-            this.labelpass.Size = new System.Drawing.Size(189, 19);
+            this.labelpass.Size = new System.Drawing.Size(142, 19);
             this.labelpass.TabIndex = 53;
-            this.labelpass.Text = "Change your Password";
+            this.labelpass.Text = "Protect Your Data";
+            this.labelpass.Click += new System.EventHandler(this.labelpass_Click);
             // 
             // qrcode
             // 
