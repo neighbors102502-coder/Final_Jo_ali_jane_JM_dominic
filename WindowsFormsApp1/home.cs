@@ -184,7 +184,7 @@ namespace WindowsFormsApp1
 
         private void label2_Click(object sender, EventArgs e)
         {
-            tickets dashboard = new tickets();
+            searchflight dashboard = new searchflight();
             dashboard.Show();
             this.Hide();
         }
