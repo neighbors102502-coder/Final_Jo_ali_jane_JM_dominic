@@ -173,6 +173,17 @@ namespace WindowsFormsApp1.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Blue_and_White_Gradient_Playful_Modern_Sky_Doodle_Illustrative_Exploring_The_World_Travel_Agency_Presentation__9_ {
+            get {
+                object obj = ResourceManager.GetObject("Blue and White Gradient Playful Modern Sky Doodle Illustrative Exploring The Worl" +
+                        "d Travel Agency Presentation (9)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap image_removebg_preview__3_ {
             get {
                 object obj = ResourceManager.GetObject("image-removebg-preview (3)", resourceCulture);
@@ -476,6 +487,26 @@ namespace WindowsFormsApp1.Properties {
         internal static System.Drawing.Bitmap Screenshot_2026_04_29_210456 {
             get {
                 object obj = ResourceManager.GetObject("Screenshot 2026-04-29 210456", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_04_30_034539 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot 2026-04-30 034539", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_04_30_060251 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot 2026-04-30 060251", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

@@ -30,11 +30,10 @@ namespace WindowsFormsApp1
             pictureBox2.Cursor = Cursors.Hand;
             pictureBox3.Cursor = Cursors.Hand;
             pictureBox4.Cursor = Cursors.Hand;
-            picbook.Cursor = Cursors.Hand;
+            pictureBox5.Cursor = Cursors.Hand;
             picdash.Cursor = Cursors.Hand;
             piclagout.Cursor = Cursors.Hand;
             picprofile.Cursor = Cursors.Hand;
-            picsearch.Cursor = Cursors.Hand;
         }
 
         private void label8_Click(object sender, EventArgs e)
@@ -78,70 +77,62 @@ namespace WindowsFormsApp1
 
         private void label10_Click(object sender, EventArgs e)
         {
-            if (lugar == "" || araw == "" || presyo == "")
+            if (string.IsNullOrEmpty(saanpapunta.Text) || string.IsNullOrEmpty(kailanpupunta.Text))
             {
-                MessageBox.Show("Please select a flight before proceeding to booking.");
+                MessageBox.Show("Please select a flight first.");
+                return;
             }
-            else
+
+            int loggedInId = WindowsFormsApp1.Form1.UserSession.ClientID;
+            DBConnect db = new DBConnect();
+
+            try
             {
-                // Siguraduhin na ang mga variable na ito ay may value mula sa iyong selection labels
-                string flightVal = saanpapunta.Text;
-                string dateVal = kailanpupunta.Text;
-                string costVal = etobayad.Text; // O kung anong label ang gamit mo para sa presyo
+                db.Open();
 
-                // Validation check bago mag-database
-                if (string.IsNullOrWhiteSpace(flightVal) || string.IsNullOrWhiteSpace(dateVal))
+                // Simple UPDATE lang sa 'clients' table. 
+                // Tinanggal ang JOIN sa 'ticket' dahil doon nanggagaling ang error.
+                string query = @"UPDATE clients 
+                         SET current_flight = @flight, 
+                             date_of_flight = @date, 
+                             cost_of_flight = @cost 
+                         WHERE id = @id";
+
+                MySqlCommand cmd = new MySqlCommand(query, db.Connection);
+
+                // Siguraduhing galing sa preview labels ang values
+                cmd.Parameters.AddWithValue("@flight", saanpapunta.Text);
+                cmd.Parameters.AddWithValue("@date", kailanpupunta.Text);
+                cmd.Parameters.AddWithValue("@cost", etobayad.Text);
+                cmd.Parameters.AddWithValue("@id", loggedInId);
+
+                int rowsAffected = cmd.ExecuteNonQuery();
+
+                if (rowsAffected > 0)
                 {
-                    MessageBox.Show("Please select a flight first.");
-                    return;
+                    MessageBox.Show("Flight information updated successfully!");
+
+                    // Lipat na sa Booking Form para sa Seat Selection
+                    booking bookingForm = new booking();
+                    bookingForm.Show();
+                    this.Hide();
                 }
-
-                int loggedInId = WindowsFormsApp1.Form1.UserSession.ClientID; // Siguraduhing tama ang path
-                DBConnect db = new DBConnect();
-
-                try
+                else
                 {
-                    db.Open();
-
-                    // Inayos ang query: Walang extra comma bago ang WHERE
-                    string query = "UPDATE clients SET current_flight=@flight, date_of_flight=@date, cost_of_flight=@cost WHERE id=@id";
-
-                    MySqlCommand cmd = new MySqlCommand(query, db.Connection);
-
-                    // Siguraduhing ang AddWithValue ay tumutugma sa variable names sa itaas
-                    cmd.Parameters.AddWithValue("@flight", flightVal);
-                    cmd.Parameters.AddWithValue("@date", dateVal);
-                    cmd.Parameters.AddWithValue("@cost", costVal);
-                    cmd.Parameters.AddWithValue("@id", loggedInId);
-
-                    int rowsAffected = cmd.ExecuteNonQuery();
-
-                    if (rowsAffected > 0)
-                    {
-                        // Mas maganda kung ipakita ang ID para sa confirmation
-                        MessageBox.Show("Flight updated successfully for Client ID: " + loggedInId);
-                        booking profileForm = new booking();
-                        profileForm.Show();
-                        this.Hide();
-                    }
-                    else
-                    {
-                        // Kung lumabas ito, ibig sabihin ang ID ay 0 o wala sa database
-                        MessageBox.Show("No changes were made. Please check if the ID is valid.");
-                    }
+                    MessageBox.Show("No record found for ID: " + loggedInId);
                 }
-                catch (Exception ex)
-                {
-                    // Fatal error handler para sa connection o syntax issues
-                    MessageBox.Show("Error updating record: " + ex.Message);
-                }
-                finally
-                {
-                    db.Close();
-                }
-
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Database Error: " + ex.Message);
+            }
+            finally
+            {
+                db.Close();
+            }
+
         }
+        
 
         private void searchflight_Load(object sender, EventArgs e)
         {
@@ -291,6 +282,31 @@ namespace WindowsFormsApp1
 
         }
 
-        
+        private void picdash_Click_1(object sender, EventArgs e)
+        {
+            home dashboard = new home();
+            dashboard.Show();
+            this.Hide();
+        }
+
+        private void pictureBox5_Click(object sender, EventArgs e)
+        {
+            Profile dashboard = new Profile();
+            dashboard.Show();
+        }
+
+        private void picprofile_Click_1(object sender, EventArgs e)
+        {
+            Payment dashboard = new Payment();
+            dashboard.Show();
+            this.Hide();
+        }
+
+        private void piclagout_Click_1(object sender, EventArgs e)
+        {
+            Form1 dashboard = new Form1();
+            dashboard.Show();
+            this.Hide();
+        }
     }
 }

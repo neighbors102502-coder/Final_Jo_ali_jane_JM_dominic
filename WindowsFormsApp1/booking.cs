@@ -4,9 +4,11 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 using MySql.Data.MySqlClient;
 
 namespace WindowsFormsApp1
@@ -22,11 +24,9 @@ namespace WindowsFormsApp1
             pictureBox2.Cursor = Cursors.Hand;
             pictureBox3.Cursor = Cursors.Hand;
             pictureBox4.Cursor = Cursors.Hand;
-            picbook.Cursor = Cursors.Hand;
             picdash.Cursor = Cursors.Hand;
             piclagout.Cursor = Cursors.Hand;
             picprofile.Cursor = Cursors.Hand;
-            picsearch.Cursor = Cursors.Hand;
         }
 
 
@@ -40,9 +40,6 @@ namespace WindowsFormsApp1
             takbo();
             
 
-
-
-            
         }
 
         private void a1_CheckedChanged(object sender, EventArgs e)
@@ -167,6 +164,7 @@ namespace WindowsFormsApp1
 
             try
             {
+
                 db.Open();
 
                 string query = "SELECT `fullname` FROM `clients` WHERE `id` = @id";
@@ -344,6 +342,101 @@ namespace WindowsFormsApp1
 
         }
 
-        
+        private void label3_Click(object sender, EventArgs e)
+        {
+            
+            
+            int loggedInId = WindowsFormsApp1.Form1.UserSession.ClientID; // Siguraduhing tama ang path
+            DBConnect db = new DBConnect();
+            
+
+            try
+            {
+                db.Open();
+
+                // Step 1: I-update ang Seat ng flight
+                string query = "UPDATE clients SET seat_of_flight=@seat WHERE id=@id";
+                MySqlCommand cmd = new MySqlCommand(query, db.Connection);
+                cmd.Parameters.AddWithValue("@seat", upuan.Text);
+                cmd.Parameters.AddWithValue("@id", loggedInId);
+
+                int rowsAffected = cmd.ExecuteNonQuery();
+
+                if (rowsAffected > 0)
+                {
+                    // Step 2: Kunin ang kasalukuyang pera ng client
+                    string query2 = "SELECT `money` FROM `clients` WHERE `id` = @id";
+                    MySqlCommand cmd2 = new MySqlCommand(query2, db.Connection);
+                    cmd2.Parameters.AddWithValue("@id", loggedInId);
+                    object result2 = cmd2.ExecuteScalar();
+
+                    if (result2 != null && result2 != DBNull.Value)
+                    {
+                        decimal currentMoney = Convert.ToDecimal(result2);
+                        decimal flightCost = Convert.ToDecimal(money.Text);
+                        decimal total = currentMoney - flightCost;
+
+                        // Step 3: I-update ang bagong balance sa database
+                        string query3 = "UPDATE clients SET money=@money WHERE id=@id";
+                        MySqlCommand cmd3 = new MySqlCommand(query3, db.Connection);
+                        cmd3.Parameters.AddWithValue("@id", loggedInId);
+                        cmd3.Parameters.AddWithValue("@money", total);
+
+                        // CRITICAL: Kailangan itong i-execute para pumasok sa database
+                        cmd3.ExecuteNonQuery();
+
+                        MessageBox.Show("Purchase successful. Remaining balance: " + total);
+
+                        Profile profileForm = new Profile();
+                        profileForm.Show();
+                        this.Hide();
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("No changes were made. Please check if the ID is valid.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating record: " + ex.Message);
+            }
+            finally
+            {
+                db.Close();
+            }
+
+
+
+
+
+        }
+
+        private void picdash_Click_1(object sender, EventArgs e)
+        {
+            Form1 dashboard = new Form1();
+            dashboard.Show();
+            this.Hide();
+        }
+
+        private void pictureBox5_Click(object sender, EventArgs e)
+        {
+            Profile dashboard = new Profile();
+            dashboard.Show();
+        }
+
+        private void picprofile_Click_1(object sender, EventArgs e)
+        {
+            Payment dashboard = new Payment();
+            dashboard.Show();
+            this.Hide();
+        }
+
+        private void piclagout_Click_1(object sender, EventArgs e)
+        {
+            Form1 dashboard = new Form1();
+            dashboard.Show();
+            this.Hide();
+        }
     }
 }

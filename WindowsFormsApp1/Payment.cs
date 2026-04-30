@@ -19,11 +19,10 @@ namespace WindowsFormsApp1
             pictureBox2.Cursor = Cursors.Hand;
             pictureBox3.Cursor = Cursors.Hand;
             pictureBox4.Cursor = Cursors.Hand;
-            picbook.Cursor = Cursors.Hand;
+            pictureBox5.Cursor = Cursors.Hand;
             picdash.Cursor = Cursors.Hand;
             piclagout.Cursor = Cursors.Hand;
             picprofile.Cursor = Cursors.Hand;
-            picsearch.Cursor = Cursors.Hand;
         }
 
         private void picdash_Click(object sender, EventArgs e)
@@ -80,6 +79,24 @@ namespace WindowsFormsApp1
         {
             Profile dashboard = new Profile();
             dashboard.Show();
+        }
+
+        private void pictureBox5_Click(object sender, EventArgs e)
+        {
+            Profile dashboard = new Profile();
+            dashboard.Show();
+        }
+
+        private void picprofile_Click(object sender, EventArgs e)
+        {
+            Payment dashboard = new Payment();
+            dashboard.Show();
+            this.Hide();
+        }
+
+        private void Payment_Load(object sender, EventArgs e)
+        {
+            
         }
     }
 }
