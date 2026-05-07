@@ -173,5 +173,10 @@ namespace WindowsFormsApp1
         {
 
         }
+
+        public static class UserSession
+        {
+            public static int ClientID { get; set; }
+        }
     }
 }

@@ -14,12 +14,17 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace WindowsFormsApp1
 {
+
+
+
     public partial class Form1 : Form
     {
+
         public static class UserSession
         {
             public static int ClientID { get; set; }
         }
+
         public Form1()
         {
             InitializeComponent();
